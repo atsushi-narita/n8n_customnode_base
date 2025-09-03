@@ -1,12 +1,12 @@
 import type {
+	IDataObject,
 	IExecuteFunctions,
 	INodeExecutionData,
+	INodeProperties,
 	INodeType,
 	INodeTypeDescription,
-	NodeConnectionType,
-	INodeProperties,
-	IDataObject,
-	Icon
+	Icon,
+	NodeConnectionType
 } from 'n8n-workflow';
 const { NodeOperationError } = require('n8n-workflow');
 
@@ -21,7 +21,7 @@ const description = require('./description.json') as {
 	requestDefaults?: { baseURL: string };
 };
 
-const typedProperties = require('./properties_test03.json') as INodeProperties[];
+const typedProperties = require('./properties.json') as INodeProperties[];
 const endpointJson = require('./endpoint.json') as Array<{
 	resource: string;
 	path: string;
@@ -75,7 +75,7 @@ for (const { operation, method, path } of endpointJson) {
 	endpointMap[operation] = { method: method.toUpperCase(), path };
 }
 
-export class EmarsysLoyalty implements INodeType {
+export class N8nCustomNode implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: description.displayName,
 		name: description.name,
