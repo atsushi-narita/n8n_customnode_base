@@ -75,7 +75,7 @@ for (const { operation, method, path } of endpointJson) {
 	endpointMap[operation] = { method: method.toUpperCase(), path };
 }
 
-export class N8nCustomNode implements INodeType {
+export class N8nCustomNodeBase implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: description.displayName,
 		name: description.name,

@@ -1,16 +1,16 @@
 import {
-  ICredentialType,
+	ICredentialType,
 	NodePropertyTypes,
 } from 'n8n-workflow';
 
-const credentialParam = require('./headerAuthCredentialParams_emarsysLoyaltyApi.json') as {
+const credentialParam = require('./headerAuthCredentialParams_N8nCustomNodeBaseApiHeaderAuth.json') as {
 	name: string;
 	displayName: string;
 	documentationUrl: string;
 	properties: Array<{	name: string; displayName: string; }>;
 };
 
-export class EmarsysLoyaltyApi implements ICredentialType {
+export class N8nCustomNodeBaseApiHeaderAuth implements ICredentialType {
   name = credentialParam.name;
 	extends = ['httpHeaderAuth'];
   displayName = credentialParam.displayName;
@@ -38,5 +38,5 @@ export class EmarsysLoyaltyApi implements ICredentialType {
 }
 
 module.exports = {
-  EmarsysLoyaltyApi,
+  N8nCustomNodeBaseApiHeaderAuth,
 };
